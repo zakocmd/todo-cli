@@ -7,6 +7,7 @@ Python ilə yazılmış sadə konsol to-do proqramı. Əlavə kitabxana tələb 
 - Tapşırıq əlavə etmək
 - Siyahıya baxmaq
 - Tapşırığı tamamlandı kimi işarələmək
+- Tapşırığı nömrəsi ilə silmək (yanlış nömrə verilsə, proqram aydın mesaj göstərir)
 
 ## İşə salmaq
 
