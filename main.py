@@ -59,6 +59,24 @@ def complete_task(tasks):
     print("Tapşırıq tamamlandı kimi işarələndi.")
 
 
+def delete_task(tasks):
+    """Seçilmiş tapşırığı siyahıdan silir."""
+    show_tasks(tasks)
+    if not tasks:
+        return
+    try:
+        number = int(input("Silinən tapşırığın nömrəsi: "))
+    except ValueError:
+        print("Zəhmət olmasa, rəqəm yaz.")
+        return
+    if not 1 <= number <= len(tasks):
+        print("Belə nömrə yoxdur.")
+        return
+    removed = tasks.pop(number - 1)
+    save_tasks(tasks)
+    print(f"Tapşırıq silindi: {removed['title']}")
+
+
 def main():
     try:
         tasks = load_tasks()
@@ -71,6 +89,7 @@ def main():
         print("1. Tapşırıq əlavə et")
         print("2. Siyahıya bax")
         print("3. Tamamlandı kimi işarələ")
+        print("4. Tapşırığı sil")
         print("0. Çıxış")
         choice = input("Seçim: ").strip()
 
@@ -80,11 +99,13 @@ def main():
             show_tasks(tasks)
         elif choice == "3":
             complete_task(tasks)
+        elif choice == "4":
+            delete_task(tasks)
         elif choice == "0":
             print("Sağ ol!")
             break
         else:
-            print("Yanlış seçim. 0, 1, 2 və ya 3 yaz.")
+            print("Yanlış seçim. 0, 1, 2, 3 və ya 4 yaz.")
 
 
 if __name__ == "__main__":
